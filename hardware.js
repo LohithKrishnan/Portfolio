@@ -275,8 +275,9 @@ function buildDesk(liquid){
   const g=c.createRadialGradient(254,248,30,256,256,256);
   g.addColorStop(0,'#efe9e2');g.addColorStop(.6,'#e7ded4dd');g.addColorStop(1,'#ddd2c400');
   c.fillStyle=g;c.fillRect(0,0,512,512);
-  c.font='bold 50px Arial';c.textAlign='center';c.fillStyle='#34271d';
-  ["Hey! That's","my coffee","you're drinking","there."].forEach((line,i)=>c.fillText(line,256,182+61*i));
+  c.font='bold 45px Arial';c.textAlign='center';c.fillStyle='#34271d';
+  const lines=document.getElementById('coffee-message').textContent.split('\n');
+  lines.forEach((line,i)=>c.fillText(line,256,271+54*(i-(lines.length-1)/2)));
  });
  decal(cup,118,118,shade,0,0,19.6,58.9).rotation.z=22*Math.PI/180;
  const coffeeMap=new T.CanvasTexture(liquid);

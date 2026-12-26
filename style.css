@@ -203,7 +203,7 @@ body{min-height:100svh}
 #resume.reading .page{transform:none;width:100%;height:100%;overflow:visible}
 .rendered #floor{display:none}
 .rendered #coffee .hit{transform:translateZ(136px)}
-.inside span{width:99px;font-size:11px}
+.inside span{width:99px;font-size:11px;white-space:pre}
 body:not(.rendered){background:#938e87}
 body:not(.rendered) .wood{width:var(--desk-width);height:1330px;left:calc(var(--desk-width) / -2);top:calc(-1 * var(--desk-back));border-radius:30px;box-shadow:0 5px 4px #543720,0 31px #45291d,25px 110px 105px #1e120c85;overflow:hidden}
 #night,#switch,#guide,#thread{position:fixed;inset:0;width:100%;height:100%}

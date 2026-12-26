@@ -397,7 +397,7 @@ function drain(){
    drained=!refilling;
    button.textContent=drained?'Refill coffee':'Drink coffee';
    button.disabled=false;
-   statusText.textContent=drained?"Hey! That's my coffee you're drinking there.":'Coffee refilled';
+   statusText.textContent=drained?$('#coffee-message').textContent.replace(/\s+/g,' '):'Coffee refilled';
   }
  }
  requestAnimationFrame(flowStep);
