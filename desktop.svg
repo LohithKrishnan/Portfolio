@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2=".26" y2="1">
+  <stop stop-color="#060826"/><stop offset=".32" stop-color="#191a69"/><stop offset=".64" stop-color="#3857b4"/><stop offset=".86" stop-color="#949aff"/><stop offset="1" stop-color="#ffb7ee"/>
+ </linearGradient>
+ <radialGradient id="glow">
+  <stop stop-color="#ffe0c8"/><stop offset=".23" stop-color="#ff9272"/><stop offset=".53" stop-color="#f94a80"/><stop offset=".8" stop-color="#ad3f9e" stop-opacity=".48"/><stop offset="1" stop-color="#9b29ba" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="fold" x1=".15" y1=".03" x2=".48" y2=".97">
+  <stop stop-color="#ffa999"/><stop offset=".2" stop-color="#f84e6a"/><stop offset=".48" stop-color="#c51e89"/><stop offset=".7" stop-color="#572599"/><stop offset=".94" stop-color="#221961"/><stop offset="1" stop-color="#0c113f"/>
+ </linearGradient>
+ <linearGradient id="blue" x1=".02" y1=".19" x2=".65" y2=".82">
+  <stop stop-color="#10124d"/><stop offset=".26" stop-color="#172c96"/><stop offset=".58" stop-color="#2160dd"/><stop offset=".91" stop-color="#65aeff"/><stop offset="1" stop-color="#e0dfff"/>
+ </linearGradient>
+ <linearGradient id="night" x1=".78" y1=".94" x2=".1" y2=".3">
+  <stop stop-color="#1f8bcc"/><stop offset=".16" stop-color="#244be1"/><stop offset=".34" stop-color="#0e1e9e"/><stop offset=".62" stop-color="#111552"/><stop offset=".87" stop-color="#342092"/><stop offset="1" stop-color="#7977ff"/>
+ </linearGradient>
+ <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v690H0z"/>
+<ellipse cx="964" cy="185" rx="562" ry="336" fill="url(#glow)"/>
+<path fill="url(#blue)" d="M0 0h500C396 114 635 318 0 532Z"/>
+<path fill="#0e0c47" filter="url(#soft)" d="M-100 32C172 422 476-15 623-30H-100Z"/>
+<path fill="url(#fold)" d="M-10-20C300 332 520-47 698-12 398 26 407 311-10 378Z"/>
+<path fill="url(#sky)" d="M0 510C474 385 394 106 739 185 1006 245 1069 518 1230 270V710H0Z"/>
+<path fill="url(#night)" d="M-10 734V429C350 144 496 237 748 465S1045 301 1220 57V709Z"/>
+<path fill="url(#blue)" d="M-32 641C367 803 389 265 644 429 786 507 867 544 984 382 849 640 777 521 572 693H-32Z"/>
+<path fill="url(#fold)" d="M609 702C928 486 896 625 1069 242Q1136 80 1220 69V712Z"/>
+<path fill="url(#night)" d="M727 712C977 660 940 479 1201 350V711Z"/>
+</svg>

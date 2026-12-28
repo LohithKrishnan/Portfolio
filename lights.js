@@ -16,6 +16,7 @@
   return span;
  }));
  const count=22,step=1/120;
+ const offsets=new Float64Array(count+1),velocities=new Float64Array(count+1);
  let anchor,length,threshold,points,grab=null,raf=0,prev=0,acc=0;
  let extension=0,speed=0,angle=0,swing=0,pulse=0,settled=0;
  let armed=true;
@@ -35,21 +36,20 @@
  function init(){
   cancelAnimationFrame(raf);
   raf=0;
-  extension=speed=swing=pulse=0;
+  extension=speed=swing=pulse=angle=0;
   grab=null;
   lamp.classList.remove('dragging');
   anchor=innerWidth-Math.max(41,innerWidth*.069);
   length=Math.max(42,Math.min(innerHeight*.235,innerHeight*.4-82,320));
   threshold=Math.min(48,Math.max(24,length*.175));
-  angle=0;
-  points=Array.from({length:count+1},(_,i)=>{
-   const x=anchor+(length+8)*Math.sin(angle)*i/count;
-   const y=-8+(length+8)*Math.cos(angle)*i/count;
-   return {x,y,px:x,py:y};
-  });
+  straighten();
   direction();
   draw();
-  wake();
+ }
+ function straighten(){
+  offsets.fill(0);
+  velocities.fill(0);
+  points=Array.from({length:count+1},(_,i)=>({x:anchor,y:-8+(length+8)*i/count}));
  }
  function draw(){
   let d='M'+anchor+' -8';
@@ -57,7 +57,8 @@
    const a=points[i],b=points[i+1];
    d+=' Q'+a.x+' '+a.y+' '+(a.x+b.x)/2+' '+(a.y+b.y)/2;
   }
-  const tip=points[count],neck=points[count-1];
+  const tip=points[count],near=points[count-3];
+  const neck={x:tip.x+(near.x-tip.x)/3,y:tip.y+(near.y-tip.y)/3};
   const tilt=Math.atan2(neck.x-tip.x,tip.y-neck.y);
   d+=' Q'+neck.x+' '+neck.y+' '+tip.x+' '+tip.y;
   d+=' l'+(-4*Math.sin(tilt))+' '+(4*Math.cos(tilt));
@@ -65,55 +66,60 @@
   pull.style.transform='translate3d('+(tip.x-32)+'px,'+(tip.y-3)+'px,0) rotate('+tilt+'rad)';
  }
  function solve(){
-  const tip=points[count];
   const base=length+8;
+  const oldSwing=swing;
   if(grab){
    const dx=grab.x-anchor,dy=grab.y+8;
    const reach=Math.max(-base*.2,Math.hypot(dx,dy)-base);
-   speed+=((reach-extension)*1900-81*speed)*step;
-   swing+=((Math.atan2(dx,dy)-angle)*1900-81*swing)*step;
+   speed+=((reach-extension)*1250-62*speed)*step;
+   swing+=((Math.atan2(dx,dy)-angle)*1250-62*swing)*step;
   }else{
    const radius=base+extension;
-   const gravity=base*19;
-   const pullForce=pulse>0?threshold*55*Math.sin(Math.PI*pulse/.32):0;
+   const gravity=base*32;
+   const pullForce=pulse>0?threshold*66*Math.sin(Math.PI*pulse/.32):0;
    pulse=Math.max(0,pulse-step);
-   speed+=(pullForce-42*extension-10.4*speed+radius*swing*swing)*step;
-   swing+=(-gravity*Math.sin(angle)/radius-(2.1+2*speed/radius)*swing)*step;
+   speed+=(pullForce-58*extension-11*speed+radius*swing*swing)*step;
+   swing+=(-gravity*Math.sin(angle)/radius-(3.6+2*speed/radius)*swing)*step;
   }
   extension+=speed*step;
   angle+=swing*step;
   const radius=base+extension;
-  tip.x=anchor+Math.sin(angle)*radius;
-  tip.y=-8+Math.cos(angle)*radius;
-  const rest=radius/count;
+  const sin=Math.sin(angle);
+  const acceleration=radius*(swing-oldSwing)/step+2*speed*swing;
+  const tension=(count*3.8)**2;
   for(let i=1;i<count;i++){
-   const p=points[i],x=p.x,y=p.y;
-   p.x+=(x-p.px)*.96;
-   p.y+=(y-p.py)*.96+1100*step*step;
-   p.px=x;p.py=y;
+   const curvature=offsets[i-1]-2*offsets[i]+offsets[i+1];
+   const force=-.36*acceleration*i/count-base*2.5*sin;
+   velocities[i]+=(tension*curvature+force-7*velocities[i])*step;
   }
-  for(let pass=0;pass<15;pass++){
-   for(let i=1;i<=count;i++){
-    const a=points[i-1],b=points[i],dx=b.x-a.x,dy=b.y-a.y;
-    const distance=Math.hypot(dx,dy)||.001;
-    const scale=(distance-rest)/distance;
-    const wa=i===1?0:1,wb=i===count?0:1;
-    a.x+=dx*scale*wa/(wa+wb);a.y+=dy*scale*wa/(wa+wb);
-    b.x-=dx*scale*wb/(wa+wb);b.y-=dy*scale*wb/(wa+wb);
-   }
+  const roomRight=innerWidth-anchor-(innerWidth<=600?24:29);
+  const reach=radius+(innerWidth<=600?42:54);
+  const limit=roomRight/reach;
+  const visibleAngle=angle>0?limit*Math.tanh(angle/limit):angle;
+  const side=Math.sin(visibleAngle),down=Math.cos(visibleAngle);
+  const flex=angle>0?1-Math.tanh(angle/limit)**2:1;
+  for(let i=1;i<=count;i++){
+   offsets[i]+=velocities[i]*step;
+   const along=radius*i/count;
+   points[i].x=anchor+along*side+offsets[i]*flex*down;
+   points[i].y=-8+along*down-offsets[i]*flex*side;
   }
  }
  function tick(now){
   acc+=Math.max(0,Math.min(.05,(now-prev)/1000));
   prev=now;
   while(acc>=step){solve();acc-=step}
-  draw();
   const moving=grab||pulse||Math.abs(extension)>.08||Math.abs(speed)>.3||
-   length*Math.abs(angle)>.1||length*Math.abs(swing)>.4;
+   length*Math.abs(angle)>.1||length*Math.abs(swing)>.4||
+   offsets.some((x,i)=>Math.abs(x)>.04||Math.abs(velocities[i])>.3);
   if(moving)settled=0;
   else settled++;
-  if(settled<18)raf=requestAnimationFrame(tick);
-  else raf=0;
+  if(settled<5)raf=requestAnimationFrame(tick);
+  else{
+   raf=angle=swing=extension=speed=0;
+   straighten();
+  }
+  draw();
  }
  function wake(){
   settled=0;
@@ -133,7 +139,7 @@
  function tug(){
   if(!reduced.matches){
    pulse=.32;
-   swing-=.18;
+   swing-=.38;
    wake();
   }
   toggle();
@@ -168,8 +174,8 @@
  function up(e){
   if(!grab||grab.id!==e.pointerId)return;
   const tap=!grab.moved&&armed&&e.type==='pointerup';
-  speed=Math.max(-85,Math.min(85,speed*.45));
-  swing=Math.max(-.85,Math.min(.85,swing*.65));
+  speed=Math.max(-115,Math.min(115,speed*.55));
+  swing=Math.max(-1.6,Math.min(1.6,swing*.74));
   grab=null;
   lamp.classList.remove('dragging');
   if(tap)tug();
@@ -179,6 +185,7 @@
  lamp.addEventListener('pointerdown',down);
  lamp.addEventListener('pointermove',move);
  for(const event of ['pointerup','pointercancel','lostpointercapture'])lamp.addEventListener(event,up);
+ window.addEventListener('blur',()=>{if(grab)up({pointerId:grab.id})});
  pull.addEventListener('click',e=>{if(e.detail===0)tug()});
  window.addEventListener('resize',init);
  document.fonts.ready.then(()=>{direction();body.classList.add('ready')});
