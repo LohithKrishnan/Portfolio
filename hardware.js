@@ -306,7 +306,7 @@ function buildDesk(liquid){
   renderer.render(scene,camera);
  }
  document.fonts.load('168px Script').then(()=>{sign();frame(lastPose)});
- document.querySelector('main').insertBefore(surface,document.querySelector('#camera'));
+ document.querySelector('.stage').insertBefore(surface,document.querySelector('#camera'));
  document.body.classList.add('rendered');
  return {
   frame,
@@ -344,9 +344,3 @@ function buildDesk(liquid){
   }
  };
 }
-
-
-
-
-
-

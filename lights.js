@@ -1,19 +1,10 @@
 (()=>{
- const body=document.body, room=document.querySelector('main');
+ const body=document.body, room=document.querySelector('.stage');
  const night=document.querySelector('#night'),lamp=document.querySelector('#switch');
  const pull=document.querySelector('#pull'),drain=document.querySelector('#drain');
  const paths=lamp.querySelectorAll('#thread path'),guide=night.querySelector('path');
  const prompt=night.querySelector('.invitation');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const label=prompt.textContent;
- prompt.setAttribute('aria-label',label);
- prompt.replaceChildren(...Array.from(label,(ch,i)=>{
-  const span=document.createElement('span');
-  span.style.setProperty('--order',i);
-  span.setAttribute('aria-hidden','true');
-  span.textContent=ch===' '?'\u00a0':ch;
-  return span;
- }));
  const count=22,step=1/120;
  let anchor,length,threshold,points,grab=null,raf=0,prev=0,acc=0;
  let extension=0,speed=0,angle=0,swing=0,pulse=0,settled=0;
@@ -174,9 +165,11 @@
  for(const event of ['pointerup','pointercancel','lostpointercapture'])lamp.addEventListener(event,up);
  pull.addEventListener('click',e=>{if(e.detail===0)tug()});
  window.addEventListener('resize',init);
+ document.querySelector('#room').addEventListener('deskopen',init);
  document.fonts.ready.then(()=>{direction();body.classList.add('ready')});
  reduced.addEventListener('change',init);
- drain.inert=true;
+ night.inert=true;
+ pull.setAttribute('aria-label','Turn off the lights');
+ pull.setAttribute('aria-pressed','true');
  init();
 })();
-

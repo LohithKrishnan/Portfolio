@@ -14,19 +14,101 @@
 <meta property="og:image" content="https://lohithkrishnan.github.io/Portfolio/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lohith Krishnan - portfolio on a wooden desk">
+<meta property="og:image:alt" content="Lohith Krishnan - portfolio and illustrated workspace">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lohith Krishnan | Computer Science &amp; Engineering">
 <meta name="twitter:description" content="Explore my projects in sea ice forecasting, transport emissions and subscription payments.">
 <meta name="twitter:image" content="https://lohithkrishnan.github.io/Portfolio/preview.png">
-<meta name="twitter:image:alt" content="Lohith Krishnan - portfolio on a wooden desk">
-<link rel="preload" href="walnut.webp" as="image">
-<link rel="preload" href="fonts/signature.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="twitter:image:alt" content="Lohith Krishnan - portfolio and illustrated workspace">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workspace.css">
 </head>
-<body class="dark">
+<body>
 
-<main inert aria-label="Interactive desk">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="arrow" d="M5 19 19 5M6 5h13v13"/></svg>
+<header class="mast">
+ <div class="wrap">
+  <a class="identity" href="#desk"><img src="lk.svg" width="30" height="30" alt="">Lohith Krishnan</a>
+  <nav aria-label="Portfolio">
+   <a href="#desk" aria-current="location">Desk</a>
+   <a href="#work">Projects</a>
+   <a href="#reach">Contact</a>
+  </nav>
+  <a class="download-link" href="resume.pdf" download="Lohith-Krishnan-Resume.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Résumé</a>
+ </div>
+</header>
+<main class="wrap">
+ <section id="desk" aria-labelledby="desk-title">
+  <div class="intro">
+   <div>
+    <h1 id="desk-title">My workspace<span>.</span></h1>
+    <p>I’m Lohith, a computer science and engineering student.</p>
+   </div>
+   <span class="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Chennai, India</span>
+  </div>
+  <div class="split">
+   <a class="blueprint" href="#explore" aria-label="Explore my desk in 3D">
+    <img src="workspace.svg" width="800" height="464" alt="Illustration of my virtual desk with laptop, résumé, pen, phone and coffee">
+    <span class="action"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></svg>Explore in 3D</span>
+    <span class="meta" aria-hidden="true">FIG. 01</span>
+   </a>
+   <div class="setup">
+    <section>
+     <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="M4 16 2 19q0 1 1 1h18q1 0 1-1l-2-3"/></svg>Hardware</h2>
+     <div class="tools">
+      <a href="#projects" aria-label="Laptop, view projects">Laptop<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+      <a href="#contact" aria-label="Phone, see contact details">Phone<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+     </div>
+    </section>
+    <section>
+     <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v5a7 7 0 0 1-14 0Zm14 1h2a3 3 0 0 1 0 6h-2M6 2v2m4-2v2m4-2v2M3 22h15"/></svg>Daily drivers</h2>
+     <div class="tools">
+      <a href="#resume">Résumé<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+      <a href="#pen">Pen<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+      <a href="#coffee">Coffee<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+     </div>
+    </section>
+    <section>
+     <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Software</h2>
+     <ul class="tags">
+      <li>Linux</li><li>Python</li><li>React</li><li>FastAPI</li><li>Haskell</li><li>Next.js</li>
+     </ul>
+    </section>
+   </div>
+  </div>
+ </section>
+ <section id="work" aria-labelledby="work-title">
+  <div class="section-head"><h2 id="work-title">Selected projects<span>.</span></h2><span class="meta">04</span></div>
+  <div class="project-list">
+   <article class="project">
+      <img src="ice.svg" alt="">
+      <div><h3>ICEGUARD AI</h3><p>I built a tool that forecasts Antarctic sea ice concentration up to <mark>7 days</mark> ahead and tracks iceberg drift. I used gradient boosting to predict ice coverage and show crews a range of possible iceberg paths.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>XGBoost</li><li>Next.js</li></ul></div>
+   </article>
+   <article class="project">
+      <img src="clear-air.svg" alt="">
+      <div><h3>Clear Air Window</h3><p>I used OpenAQ readings to rank cricket grounds by air quality. Teams can compare practice times on a <mark>24-hour clock</mark> and check the stations behind each estimate.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Python</li><li>AWS Lambda</li><li>DynamoDB</li></ul></div>
+   </article>
+   <article class="project">
+      <img src="transport.svg" alt="">
+      <div><h3>TransportSense</h3><p>I modeled <mark>5 policy scenarios</mark> to compare how city travel affects CO₂ emissions. I grouped data by city and year, measured trends and tested how changes in the inputs affected emissions.</p><ul class="tags"><li>Haskell</li><li>Linear regression</li></ul></div>
+   </article>
+   <article class="project">
+      <img src="bill.svg" alt="">
+      <div><h3>Bill Mate</h3><p>I built a mobile app for tracking subscription deductions through a virtual bank account. I added email and Google sign-in and local storage for when the cloud is unavailable.</p><ul class="tags"><li>Expo</li><li>Firebase Authentication</li><li>Firestore</li></ul></div>
+   </article>
+  </div>
+ </section>
+ <section id="reach" aria-labelledby="reach-title">
+  <div class="section-head"><h2 id="reach-title">Contact<span>.</span></h2></div>
+  <div class="links"><a href="mailto:Lohithkrishnan57@gmail.com">Lohithkrishnan57@<wbr>gmail.com</a>
+   <a href="https://github.com/LohithKrishnan">GitHub<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+   <a href="https://www.linkedin.com/in/lohith-krishnal-499581322/">LinkedIn<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a>
+   <a href="https://leetcode.com/u/Lohith_Krishnan/">LeetCode<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div>
+ </section>
+</main>
+<dialog id="room" aria-label="Interactive desk">
+<button id="exit" type="button" autofocus>← Back</button>
+<div class="stage">
 <div id="camera"><div id="world">
  <div class="wood"></div>
  <section id="projects" class="object" aria-label="Laptop">
@@ -35,22 +117,6 @@
    <div class="screen" hidden>
     <div class="toolbar"><i></i><i></i><i></i><strong>Selected projects</strong><span id="count">01 / 04</span></div>
     <div tabindex="0" class="slides" aria-live="polite">
-     <article>
-      <img src="ice.svg" alt="">
-      <div><h2>ICEGUARD AI</h2><p>I built a tool that forecasts Antarctic sea ice concentration up to <mark>7 days</mark> ahead and tracks iceberg drift. I used gradient boosting to predict ice coverage and show crews a range of possible iceberg paths.</p><b>Python · FastAPI · XGBoost · Next.js</b></div>
-     </article>
-     <article hidden>
-      <img src="clear-air.svg" alt="">
-      <div><h2>Clear Air Window</h2><p>I used OpenAQ readings to rank cricket grounds by air quality. Teams can compare practice times on a <mark>24-hour clock</mark> and check the stations behind each estimate.</p><b>React · TypeScript · Python · AWS Lambda · DynamoDB</b></div>
-     </article>
-     <article hidden>
-      <img src="transport.svg" alt="">
-      <div><h2>TransportSense</h2><p>I modeled <mark>5 policy scenarios</mark> to compare how city travel affects CO₂ emissions. I grouped data by city and year, measured trends and tested how changes in the inputs affected emissions.</p><b>Haskell · Linear regression</b></div>
-     </article>
-     <article hidden>
-      <img src="bill.svg" alt="">
-      <div><h2>Bill Mate</h2><p>I built a mobile app for tracking subscription deductions through a virtual bank account. I added email and Google sign-in and local storage for when the cloud is unavailable.</p><b>Expo · Firebase Authentication · Firestore</b></div>
-     </article>
     </div>
     <div class="paging"><button id="prev">← Previous</button><button id="next">Next →</button></div>
    </div>
@@ -172,7 +238,7 @@ hire me).</span><canvas width="560" height="560" aria-hidden="true"></canvas></d
   <button class="hit" aria-label="Coffee, explore the cup"></button>
  </section>
 </div></div>
-</main>
+</div>
 <button id="drain" hidden>Drink coffee</button>
 <div role="status" class="sr"></div>
 <div id="night">
@@ -203,20 +269,7 @@ hire me).</span><canvas width="560" height="560" aria-hidden="true"></canvas></d
   </svg>
  </button>
 </div>
-<script src="vendor/three.min.js"></script>
-<script src="walnut.js"></script>
-<script src="hardware.js"></script>
-<script src="site.js"></script>
-<script src="lights.js"></script>
+</dialog>
+<script src="workspace.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-

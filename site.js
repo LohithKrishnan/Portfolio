@@ -45,7 +45,7 @@ try{ hardware=buildDesk($('.inside canvas')) }catch(error){console.warn('Using t
 const floor=document.createElement('div');
 floor.id='floor';
 floor.append($('.wood'));
-$('main').prepend(floor);
+$('.stage').prepend(floor);
 const desk = {
  projects:[-444,-296,-22],resume:[131,205,0],contact:[504,263,0],
  pen:[380,-213,-135],coffee:[-582,349,155]
@@ -68,6 +68,7 @@ function render(p){
  current=p;
 }
 function layout(animate){
+ if(!$('#room').open){cancelAnimationFrame(frame);return}
  const w=innerWidth,h=innerHeight;
  const bottom=view==='coffee'?78:0;
  const tall=w/h<1.05;
@@ -94,6 +95,7 @@ function layout(animate){
  $('#contact').style.setProperty('--device',device);
  document.querySelector('#projects').style.setProperty('--size',laptopScale);
  const area=Math.max(120,h-bottom-32);
+ const safeHeight=w<720?Math.max(120,h-132):area;
  let target;
  const height=368;
  if(!view){
@@ -108,14 +110,14 @@ function layout(animate){
    x+=shift*Math.sin(rad(a));y-=shift*Math.cos(rad(a));z=(height*.5-43)*laptopScale*Math.sin(rad(53));
    tilt=53;
    if(hardware)z+=20*laptopScale;
-   zoom=Math.min(w*.93/600,area/(height+105),1.95);
+   zoom=Math.min(w*.93/600,safeHeight/(height+105),1.95);
    $('.screen').classList.toggle('compact',zoom<1);
    $('#projects').style.setProperty('--read',Math.max(16,16/zoom)+'px');
    zoom/=laptopScale;
   }else if(view==='resume'){
-   zoom=Math.min(w*.94/368,area/520,2.75)/paperScale;
+   zoom=Math.min(w*.94/368,safeHeight/520,2.75)/paperScale;
   }else if(view==='contact'){
-   zoom=Math.min(w*.91/149,area/307,2.65);
+   zoom=Math.min(w*.91/149,safeHeight/307,2.65);
    $('#contact').style.setProperty('--read',Math.max(18,40/zoom)+'px');
    zoom/=device;
    if(hardware)z=17*device;
@@ -130,7 +132,7 @@ function layout(animate){
  cancelAnimationFrame(frame);
  const start=current,time=performance.now();
  function tick(now){
-  const t=Math.max(0,Math.min(1,(now-time)/950));
+  const t=Math.max(0,Math.min(1,(now-time)/230));
   const k=t*t*t*(10+t*(-15+6*t));
   const pose=target.map((value,i)=>start[i]+(value-start[i])*k);
   pose[5]=start[5]*Math.pow(target[5]/start[5],k);
@@ -141,24 +143,25 @@ function layout(animate){
  function finish(){
   if(view==='resume'){
    paper.style.setProperty('--read-zoom',target[5]*paperScale/2);
-   $('main').append(paper);
+   $('.stage').append(paper);
    paper.classList.add('reading');
   }
   if(!view&&lastTrigger&&keyboardMode)lastTrigger.focus({preventScroll:true});
-  if(view&&animate&&keyboardMode){
-   const focusTarget={resume:'#download',contact:'#wake',projects:'#power',coffee:'#drain'};
+  if(view&&keyboardMode&&animate){
+   const focusTarget={resume:'#download',contact:$('#wake').hidden?'.phone-content a':'#wake',projects:'#power',coffee:'#drain'};
    if(focusTarget[view])$(focusTarget[view]).focus({preventScroll:true});
   }
  }
  if(!animate||reduce.matches||!current){render(target);finish()}
  else frame=requestAnimationFrame(tick);
 }
-function navigate(animate=true){
+window.showDeskView=function(animate=true,direct=false){
  const name=location.hash.slice(1);
  laptopPower(false);
  phonePower(false);
  lastTap=0;
  view=objects.some(o=>o.id===name)?name:'';
+ $('#exit').textContent=view?'← Desk':'← Portfolio';
  if(!view){for(const el of document.querySelectorAll('.slides,.phone-content,.page'))el.scrollTop=0;}
  if(view)document.body.dataset.view=view;
  else delete document.body.dataset.view;
@@ -171,12 +174,14 @@ function navigate(animate=true){
  }
  $('#power').disabled=view!=='projects';
  $('#wake').disabled=view!=='contact';
+ if(view==='contact'&&direct)phonePower(true);
+ if(view==='projects'&&direct)laptopPower(true);
  layout(animate);
-}
+};
 for(const obj of objects){
  let touchStart=null, pendingTap;
  function approach(){
-  if(view||obj.inert||$('main').inert)return;
+  if(view||obj.inert||$('.stage').inert)return;
   lastTrigger=obj.querySelector('.hit');
   location.hash=obj.id;
  }
@@ -196,10 +201,10 @@ for(const obj of objects){
   approach();
  });
 }
-window.addEventListener('hashchange',()=>navigate());
+
 window.addEventListener('resize',()=>layout(false));
 let index=0;
-const slides=[...document.querySelectorAll('article')];
+const slides=[...document.querySelectorAll('.slides article')];
 function change(delta){
  index=(index+delta+slides.length)%slides.length;
  slides.forEach((slide,i)=>slide.hidden=i!==index);
@@ -209,7 +214,6 @@ function change(delta){
 $('#next').onclick=()=>change(1);
 $('#prev').onclick=()=>change(-1);
 window.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&view)location.hash='desk';
  if(view==='projects'&&!$('.screen').hidden&&['ArrowRight','ArrowLeft'].includes(e.key))change(e.key==='ArrowRight'?1:-1);
 });
 $('#copy').onclick=async()=>{
@@ -249,9 +253,9 @@ $('#wake').onclick=event=>{
  }else lastTap=now;
 };
 function leaveDeskView(){
- if(view)location.hash='desk';
+ if(view)location.hash='explore';
 }
-$('main').addEventListener('click',event=>{
+$('.stage').addEventListener('click',event=>{
  if(!event.target.closest('.object'))leaveDeskView();
 });
 let wheelUntil=0, travel=0, lastWheel=0;
@@ -292,7 +296,7 @@ window.addEventListener('gesturechange',event=>{
   if(event.scale<.9)leaveDeskView();
  }
 },{passive:false});
-navigate(false);
+
 
 
 const canvas = $('.inside canvas');
@@ -404,10 +408,3 @@ function drain(){
 }
 $('#drain').onclick=drain;
 pour(0);
-
-
-
-
-
-
-
