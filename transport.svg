@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190">
 <defs>
-<pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#192e65"/></pattern>
-<pattern id="windows" width="12" height="15" patternUnits="userSpaceOnUse"><path fill="#192e65" d="M2 3h6v8H2z"/></pattern>
+<pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#241d19"/></pattern>
+<pattern id="windows" width="12" height="15" patternUnits="userSpaceOnUse"><path fill="#241d19" d="M2 3h6v8H2z"/></pattern>
 </defs>
-<g stroke="#192e65" fill="#f4f8ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"><circle cx="162" cy="103" r="86" fill="#81aaff" stroke="none"/>
+<g stroke="#241d19" fill="#fffaf0" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"><circle cx="162" cy="103" r="86" fill="#ffce38" stroke="none"/>
 <path d="M-5 63h67q10-17 25-13 17-29 43-8 10-3 22 8h25m77-8h36q12-20 28-12 17-16 41 6h45" stroke-width="2.5"/>
 <path d="M-4 151V75h37v20h25V48h10V33h16v15h9v60h14V81h28v48h113V59h31v55h13V84h24V51h38v57h14V73h38v90Z"/>
 <path d="M-4 148V75h37v20h25V48h35v60h14V81h28v48h113V59h31v55h13V84h24V51h38v57h14V73h38v90Z" fill="url(#windows)" stroke="none"/>
-<path d="M-4 157l409-37v73H-4Z" fill="#192e65"/>
-<path d="M-4 163l410-29m-410 53 410-34" stroke="#f4f8ff"/>
+<path d="M-4 157l409-37v73H-4Z" fill="#241d19"/>
+<path d="M-4 163l410-29m-410 53 410-34" stroke="#fffaf0"/>
 <path d="M-2 150l81-27 326-11v24L-4 172Z"/>
 <g transform="rotate(-5 200 115)">
 <path d="M-14 87l182-40 84 1-26 105-240-6Z"/>
-<path d="M-9 99l170-34v36L-9 122Z" fill="#192e65"/>
-<path d="M-7 128l183-19v19L-7 140Z" fill="#81aaff"/>
+<path d="M-9 99l170-34v36L-9 122Z" fill="#241d19"/>
+<path d="M-7 128l183-19v19L-7 140Z" fill="#ffce38"/>
 <path d="M18 86v58m24-65v65m35-71v72m43-81v83m20-86v86" fill="none"/>
-<path d="M159 146V71q0-23 20-24h77q25 2 31 23l16 53q4 31-24 33H177Z" fill="#81aaff"/>
-<path d="M176 103V72q0-10 11-10h71q10 0 13 10l11 31q2 6-8 6h-91q-7 0-7-6Z" fill="#192e65"/>
-<path d="M209 67l-24 35m36-33-21 30" stroke="#f4f8ff"/>
+<path d="M159 146V71q0-23 20-24h77q25 2 31 23l16 53q4 31-24 33H177Z" fill="#ffce38"/>
+<path d="M176 103V72q0-10 11-10h71q10 0 13 10l11 31q2 6-8 6h-91q-7 0-7-6Z" fill="#241d19"/>
+<path d="M209 67l-24 35m36-33-21 30" stroke="#fffaf0"/>
 <path d="M167 119h133l2 17H166Z"/>
 <circle cx="187" cy="127" r="5"/><circle cx="277" cy="127" r="5"/>
 <path d="M180 148h102" stroke-width="6"/>

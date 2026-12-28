@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190">
 <defs>
-<pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#192e65"/></pattern>
-<pattern id="windows" width="12" height="15" patternUnits="userSpaceOnUse"><path fill="#192e65" d="M2 3h6v8H2z"/></pattern>
+<pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#241d19"/></pattern>
+<pattern id="windows" width="12" height="15" patternUnits="userSpaceOnUse"><path fill="#241d19" d="M2 3h6v8H2z"/></pattern>
 </defs>
-<g stroke="#192e65" fill="#f4f8ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"><circle cx="208" cy="109" r="90" fill="#81aaff" stroke="none"/>
+<g stroke="#241d19" fill="#fffaf0" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"><circle cx="208" cy="109" r="90" fill="#ffce38" stroke="none"/>
 <path d="M-5 190l411-93v100Z" fill="url(#dot)" stroke="none"/>
 <g transform="rotate(13 220 110)">
-<rect x="159" y="22" width="118" height="211" rx="17" fill="#192e65"/>
+<rect x="159" y="22" width="118" height="211" rx="17" fill="#241d19"/>
 <rect x="153" y="18" width="118" height="211" rx="17"/>
 <path d="M197 28h30" stroke-width="6"/>
-<rect x="164" y="46" width="96" height="60" rx="5" fill="#192e65"/>
-<path d="M178 61h21m-21 29h39m17 0h11" stroke="#f4f8ff" stroke-width="5"/>
-<circle cx="237" cy="63" r="9" fill="#81aaff"/>
+<rect x="164" y="46" width="96" height="60" rx="5" fill="#241d19"/>
+<path d="M178 61h21m-21 29h39m17 0h11" stroke="#fffaf0" stroke-width="5"/>
+<circle cx="237" cy="63" r="9" fill="#ffce38"/>
 <path d="M195 125h48m-48 22h48m-48 22h48"/>
 <path d="M170 123l5 6 10-11m-15 28 5 6 10-11m-15 28 5 6 10-11" stroke-width="5" fill="none"/>
 </g>
 <g transform="rotate(-17 106 130)">
-<path d="M59 89h91v116l-91 5Z" fill="#192e65"/>
+<path d="M59 89h91v116l-91 5Z" fill="#241d19"/>
 <path d="M54 80l10 7 9-7 9 7 9-7 9 7 9-7 9 7 9-7 9 7 9-7v124H54Z"/>
 <path d="M73 106h53m-53 16h24m17 0h12m-53 14h24m17 0h12m-53 16h53m-53 15h39"/>
 </g>
 <g transform="rotate(21 313 94)">
-<circle cx="319" cy="94" r="36" fill="#192e65"/>
-<circle cx="313" cy="94" r="36" fill="#81aaff"/>
+<circle cx="319" cy="94" r="36" fill="#241d19"/>
+<circle cx="313" cy="94" r="36" fill="#ffce38"/>
 <circle cx="313" cy="94" r="28" fill="none" stroke-width="2"/>
 <path d="M302 79h22m-22 7h22m-20-7c21 0 20 17 0 17l14 15" fill="none" stroke-width="4"/>
 </g>
-<path d="M286 154q28-2 30-31 2 28 30 30-26 2-30 32-2-29-30-31ZM96 45q16-2 18-21 2 18 21 21-17 2-21 21-3-19-18-21Z" fill="#81aaff"/>
+<path d="M286 154q28-2 30-31 2 28 30 30-26 2-30 32-2-29-30-31ZM96 45q16-2 18-21 2 18 21 21-17 2-21 21-3-19-18-21Z" fill="#ffce38"/>
 <path d="M345 56l12-21m0 30 25-12M48 132l-30-4m32 18-22 8M169 41l-18-18"/></g></svg>
