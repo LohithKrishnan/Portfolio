@@ -60,6 +60,7 @@ window.addEventListener('keydown',event=>{if(!['Control','Meta','Shift','Alt'].i
 window.addEventListener('pointerdown',()=>keyboardMode=false,true);
 const rad = degrees => degrees*Math.PI/180;
 const camera = $('#camera');
+let cameraReady=false;
 function render(p){
  const [x,y,z,tilt,spin,zoom,offset] = p;
  camera.style.transform = 'translateY('+offset+'px) scale3d('+[zoom,zoom,zoom]+') rotateX('+tilt+'deg) rotateZ('+spin+'deg) translate3d('+[-x,-y,-z].map(n=>n+'px')+')';
@@ -68,6 +69,7 @@ function render(p){
  current=p;
 }
 function layout(animate){
+ cameraReady=false;
  const w=innerWidth,h=innerHeight;
  const bottom=view==='coffee'?78:0;
  const tall=w/h<1.05;
@@ -110,7 +112,7 @@ function layout(animate){
    if(hardware)z+=20*laptopScale;
    zoom=Math.min(w*.93/600,area/(height+105),1.95);
    $('.screen').classList.toggle('compact',zoom<1);
-   $('#projects').style.setProperty('--read',Math.max(16,16/zoom)+'px');
+   desktop.style.setProperty('--read',Math.max(16,16/zoom)+'px');
    zoom/=laptopScale;
   }else if(view==='resume'){
    zoom=Math.min(w*.94/368,area/520,2.75)/paperScale;
@@ -139,6 +141,8 @@ function layout(animate){
   else finish();
  }
  function finish(){
+  cameraReady=true;
+  if(view==='projects'&&!desktop.hidden)alignScreen();
   if(view==='resume'){
    paper.style.setProperty('--read-zoom',target[5]*paperScale/2);
    $('main').append(paper);
@@ -210,7 +214,7 @@ $('#next').onclick=()=>change(1);
 $('#prev').onclick=()=>change(-1);
 window.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&view)location.hash='desk';
- if(view==='projects'&&!$('.screen').hidden&&['ArrowRight','ArrowLeft'].includes(e.key))change(e.key==='ArrowRight'?1:-1);
+ if(view==='projects'&&!desktop.hidden&&!projectWindow.hidden&&['ArrowRight','ArrowLeft'].includes(e.key))change(e.key==='ArrowRight'?1:-1);
 });
 $('#copy').onclick=async()=>{
  const link=$('.phone-content a[href^="mailto"]');
@@ -224,8 +228,57 @@ $('#copy').onclick=async()=>{
  setTimeout(()=>$('#copy').textContent='Copy email',2200);
 };
 let lastTap=0;
+const desktop=$('.screen'),projectWindow=$('.project-window');
+const displayArea=$('.display-area');
+function alignScreen(){
+ const rect=displayArea.getBoundingClientRect();
+ const scale=rect.width/displayArea.offsetWidth;
+ if(!scale||!CSS.supports('zoom','1'))return;
+ Object.assign(desktop.style,{
+  zoom:scale,width:displayArea.offsetWidth+'px',height:displayArea.offsetHeight+'px',
+  left:rect.left/scale+'px',top:rect.top/scale+'px'
+ });
+ if(desktop.parentElement===displayArea)$('main').append(desktop);
+}
+const clockFormat=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'});
+let clockTimer;
+function showTime(){
+ const now=new Date();
+ $('#clock').textContent=clockFormat.format(now);
+ clockTimer=setTimeout(showTime,60000-now.getTime()%60000);
+}
+function expandWindow(expanded){
+ desktop.classList.toggle('expanded',expanded);
+ const button=$('#maximize');
+ button.setAttribute('aria-pressed',String(expanded));
+ button.title=expanded?'Exit full screen':'Full screen';
+ button.setAttribute('aria-label',button.title);
+}
+$('#maximize').onclick=()=>expandWindow(!desktop.classList.contains('expanded'));
+$('#close-window').onclick=leaveDeskView;
+$('#minimize').onclick=()=>{
+ projectWindow.hidden=true;
+ $('#restore').hidden=false;
+ $('#restore').focus({preventScroll:true});
+};
+$('#restore').onclick=()=>{
+ projectWindow.hidden=false;
+ $('#restore').hidden=true;
+ $('#minimize').focus({preventScroll:true});
+};
 function laptopPower(on){
- $('.screen').hidden=!on;
+ clearTimeout(clockTimer);
+ if(on){
+  showTime();
+  if(cameraReady)alignScreen();
+ }else if(desktop.parentElement!==displayArea){
+  displayArea.append(desktop);
+  Object.assign(desktop.style,{zoom:'',width:'',height:'',left:'',top:''});
+ }
+ expandWindow(false);
+ projectWindow.hidden=false;
+ $('#restore').hidden=true;
+ desktop.hidden=!on;
  $('#projects').classList.toggle('awake',on);
  $('#power').setAttribute('aria-pressed',String(on));
  $('#power').title=on?'Turn laptop off':'Turn laptop on';
@@ -252,7 +305,7 @@ function leaveDeskView(){
  if(view)location.hash='desk';
 }
 $('main').addEventListener('click',event=>{
- if(!event.target.closest('.object'))leaveDeskView();
+ if(!event.target.closest('.object,.screen'))leaveDeskView();
 });
 let wheelUntil=0, travel=0, lastWheel=0;
 window.addEventListener('wheel',event=>{

@@ -2,7 +2,8 @@
  const body=document.body, room=document.querySelector('main');
  const night=document.querySelector('#night'),lamp=document.querySelector('#switch');
  const pull=document.querySelector('#pull'),drain=document.querySelector('#drain');
- const paths=lamp.querySelectorAll('#thread path'),guide=night.querySelector('path');
+ const paths=lamp.querySelectorAll('#thread path');
+ const guide=night.querySelector('.shaft'),head=night.querySelector('.arrowhead');
  const prompt=night.querySelector('.invitation');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const label=prompt.textContent;
@@ -23,9 +24,13 @@
   const from=rect.right+14, y=rect.top+rect.height/2;
   const to=anchor-12,end=length+(innerWidth<=600?75:92);
   const dx=to-from,dy=y-end;
-  if(dx<52||dy<26){guide.setAttribute('d','');return}
+  if(dx<52||dy<26){guide.removeAttribute('d');head.removeAttribute('d');return}
   const s=Math.min(14,dx*.16);
-  guide.setAttribute('d','M'+from+' '+y+' C'+(to+14)+' '+(y+12)+' '+(to-20)+' '+(end+dy*.35)+' '+to+' '+end+' l-'+s*.78+' '+s*.76+' m'+s*.78+' -'+s*.76+' l'+s*.27+' '+s);
+  const bend=Math.min(dx*.35,dy*.14);
+  guide.setAttribute('d',`M${from} ${y} C${to+14} ${y+12} ${to-bend} ${end+dy*.35} ${to} ${end}`);
+  const angle=Math.atan2(dy*.35,bend);
+  const wing=a=>[to-s*Math.cos(a),end+s*Math.sin(a)].join(' ');
+  head.setAttribute('d',`M${wing(angle-.54)} L${to} ${end} L${wing(angle+.54)}`);
  }
  function init(){
   cancelAnimationFrame(raf);
@@ -36,7 +41,7 @@
   anchor=innerWidth-Math.max(41,innerWidth*.069);
   length=Math.max(42,Math.min(innerHeight*.235,innerHeight*.4-82,320));
   threshold=Math.min(48,Math.max(24,length*.175));
-  angle=reduced.matches?0:-.055;
+  angle=0;
   points=Array.from({length:count+1},(_,i)=>{
    const x=anchor+(length+8)*Math.sin(angle)*i/count;
    const y=-8+(length+8)*Math.cos(angle)*i/count;
@@ -48,14 +53,16 @@
  }
  function draw(){
   let d='M'+anchor+' -8';
-  for(let i=1;i<count;i++){
+  for(let i=1;i<count-1;i++){
    const a=points[i],b=points[i+1];
    d+=' Q'+a.x+' '+a.y+' '+(a.x+b.x)/2+' '+(a.y+b.y)/2;
   }
-  const tip=points[count];
-  d+=' L'+tip.x+' '+tip.y;
+  const tip=points[count],neck=points[count-1];
+  const tilt=Math.atan2(neck.x-tip.x,tip.y-neck.y);
+  d+=' Q'+neck.x+' '+neck.y+' '+tip.x+' '+tip.y;
+  d+=' l'+(-4*Math.sin(tilt))+' '+(4*Math.cos(tilt));
   for(const path of paths)path.setAttribute('d',d);
-  pull.style.transform='translate3d('+(tip.x-32)+'px,'+(tip.y-3)+'px,0) rotate('+(-angle)+'rad)';
+  pull.style.transform='translate3d('+(tip.x-32)+'px,'+(tip.y-3)+'px,0) rotate('+tilt+'rad)';
  }
  function solve(){
   const tip=points[count];
